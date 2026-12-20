@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <base href="/demo/">
+  <meta charset="UTF-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' blob: data:; font-src 'self' data:; connect-src 'self' data: blob:; worker-src 'self' blob:; manifest-src 'self'; base-uri 'self'; form-action 'none'">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, viewport-fit=cover">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="description" content="Fedmode tanıtım sürümü. Örnek verilerle çalışır.">
+  <meta name="theme-color" content="#0B0B0F">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black">
+  <meta name="apple-mobile-web-app-title" content="Fedmode">
+  <link rel="apple-touch-icon" href="icons/Icon-192.png">
+  <link rel="icon" type="image/png" href="favicon.png">
+  <link rel="manifest" href="/manifest.json">
+  <title>Fedmode Demo</title>
+  <script src="lang.js"></script>
+  <style>
+    html, body { height: 100%; margin: 0; background: #0B0B0F; overflow: hidden; }
+    body { -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; -webkit-tap-highlight-color: transparent; touch-action: manipulation; overscroll-behavior: none; font-family: sans-serif; }
+    #fm-boot { position: fixed; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; color: #F3F4F6; font-size: 15px; letter-spacing: .01em; z-index: 1; }
+    #fm-boot .bar { width: 120px; height: 4px; border-radius: 4px; background: #24242c; overflow: hidden; }
+    #fm-boot .bar i { display: block; height: 100%; width: 40%; background: #C6F432; border-radius: 4px; animation: fm 1.1s ease-in-out infinite alternate; }
+    @keyframes fm { from { transform: translateX(-10%); } to { transform: translateX(150%); } }
+    @media (prefers-reduced-motion: reduce) { #fm-boot .bar i { animation: none; width: 100%; } }
+  </style>
+</head>
+<body>
+  <div id="fm-boot" role="status" aria-live="polite"><span data-tr="Fedmode açılıyor" data-en="Opening Fedmode">Fedmode açılıyor</span><div class="bar"><i></i></div></div>
+  <script src="boot.js"></script>
+  <script src="flutter_bootstrap.js" async></script>
+</body>
+</html>
